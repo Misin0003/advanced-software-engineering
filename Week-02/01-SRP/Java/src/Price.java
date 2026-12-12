@@ -1,14 +1,28 @@
+import java.util.HashMap;
+import java.util.Map;
+
+@FunctionalInterface
+interface Policy {
+    int price(int fee);
+}
 
 public class Price {
+    private final Map<String, Policy> policies = new HashMap<>();
+
+    public Price() {
+        register("STUDENT", fee -> fee * 90 / 100);
+        register("STANDARD", fee -> fee);
+    }
+
+    public void register(String plan, Policy policy) {
+        policies.put(plan, policy);
+    }
 
     public int calculate(Student student, Course course) {
-
-        int fee = course.fee;
-
-        if ("STUDENT".equals(student.plan)) {
-            return (int) (fee * 90L / 100);
+        Policy policy = policies.get(student.plan);
+        if (policy == null) {
+            policy = fee -> fee;
         }
-
-        return fee;
+        return policy.price(course.fee);
     }
 }
