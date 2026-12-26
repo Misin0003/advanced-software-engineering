@@ -27,6 +27,17 @@ public final class Reservation {
 
         public Reservation build() {
             // TODO 1: kontrollo të gjitha kushtet përpara krijimit.
+            if (blank(student)) throw new IllegalArgumentException("Studenti mungon");
+            if (blank(course)) throw new IllegalArgumentException("Kursi mungon");
+            if (!mail && !sms) {
+                throw new IllegalArgumentException("Aktivizo të paktën një kanal njoftimi");
+            }
+            if (mail && blank(email)) {
+                throw new IllegalArgumentException("Email-i mungon");
+            }
+            if (sms && blank(phone)) {
+                throw new IllegalArgumentException("Numri i telefonit mungon");
+            }
             return new Reservation(this);
         }
     }
