@@ -32,12 +32,15 @@ public class DIPPara {
     }
 
     public static void main(String[] args) {
-        ReservationService service = new ReservationService();
+        Card payment = new Card();
+        MemoryStore store = new MemoryStore();
+        smsnotifier notifier = new smsnotifier();
+        ReservationService service = new ReservationService(payment, store, notifier);
         Course course = service.course;
         Pricing pricing = service.pricing;
-        List<Reservation> rows = service.store.rows;
-        List<String> messages = service.notifier.messages;
-        List<Integer> charges = service.payment.charges;
+        List<Reservation> rows = store.rows;
+        List<String> messages = notifier.messages;
+        List<Integer> charges = payment.charges;
 
         System.out.println("Java Advanced   100,00 €   1 vend i lirë");
         String first = studentScreen(service);

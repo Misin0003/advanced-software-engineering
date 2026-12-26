@@ -3,6 +3,7 @@ lab/Booking.java
 lab/Card.java
 lab/Course.java
 lab/DIPPara.java
+lab/Generalstorage.java
 lab/MemoryStore.java
 lab/PaymentPort.java
 lab/Policy.java
@@ -13,3 +14,5 @@ lab/Seats.java
 lab/Sms.java
 lab/Student.java
 lab/Voucher.java
+lab/notify.java
+lab/smsnotifier.java
